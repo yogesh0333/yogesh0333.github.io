@@ -1,4 +1,5 @@
 (() => {
+  const init = () => {
   const apps = document.querySelectorAll("[data-rag-app]");
   const knowledge = [
     ["Professional profile", "Yogesh Kumar is a Senior Frontend Engineer based in Ghaziabad, India, with 7+ years of product-shipping experience. He has delivered 18+ mobile apps and works across web and mobile with a product-minded approach.", "profile summary experience years mobile apps about hire location"],
@@ -87,4 +88,7 @@
       form.requestSubmit();
     }));
   });
+  };
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init, { once: true });
 })();
