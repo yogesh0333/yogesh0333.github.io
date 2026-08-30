@@ -266,6 +266,56 @@ h1 { max-width: 860px; margin: 0; font-family: "Helvetica Neue", "Segoe UI", Ari
 .rag-footnote { margin: 0 20px 15px; color: #777f7b; text-align: center; font-size: 7px; letter-spacing: .04em; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+/* Top-level portfolio pages */
+.profile-page, .experience-page, .contact-page { min-height: 100vh; background: var(--paper); }
+.profile-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 8vw; align-items: center; min-height: 720px; padding: 80px clamp(24px, 5vw, 76px) 100px; }
+.profile-hero h1, .experience-hero h1, .contact-hero h1 { margin: 25px 0 0; font-size: clamp(58px, 7vw, 108px); }
+.profile-lede { max-width: 670px; margin: 31px 0 0; color: var(--muted); font-size: clamp(17px, 1.7vw, 23px); line-height: 1.55; }
+.profile-photo { min-height: 560px; overflow: hidden; border-radius: 280px 280px 20px 20px; background: #d5d4cf; }
+.profile-photo img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: center; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 35px; }
+.profile-actions a { padding: 13px 16px; border: 1px solid var(--ink); border-radius: 100px; font-size: 9px; font-weight: 850; }
+.profile-actions a:first-child { background: var(--ink); color: white; }
+.profile-story { display: grid; grid-template-columns: .4fr 1.6fr; gap: 8vw; padding: 120px clamp(24px, 5vw, 76px); border-top: 1px solid var(--line); }
+.profile-story h2 { margin: 0 0 34px; font-size: clamp(42px, 5vw, 78px); line-height: .95; letter-spacing: -.06em; }
+.profile-story > div { max-width: 860px; }
+.profile-story > div > p { margin: 0 0 18px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.profile-principles { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; border-top: 1px solid var(--line); background: var(--line); }
+.profile-principles article { min-height: 290px; padding: 30px clamp(24px, 3vw, 55px); background: var(--paper); }
+.profile-principles span { color: var(--green); font-size: 8px; font-weight: 900; }
+.profile-principles h3 { margin: 55px 0 12px; font-size: 20px; letter-spacing: -.03em; }
+.profile-principles p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.experience-hero { padding: 115px clamp(24px, 5vw, 76px) 90px; background: #202323; color: white; }
+.experience-hero .section-index { color: var(--acid); }
+.experience-hero h1 em { color: var(--acid); }
+.experience-hero > p:last-of-type { max-width: 620px; margin: 34px 0 0; color: #aeb3b0; font-size: 17px; line-height: 1.65; }
+.experience-metrics { display: grid; grid-template-columns: repeat(3,1fr); max-width: 740px; margin-top: 62px; padding-top: 24px; border-top: 1px solid #ffffff35; }
+.experience-metrics strong, .experience-metrics span { display: block; }
+.experience-metrics strong { color: var(--acid); font-size: clamp(30px, 4vw, 52px); letter-spacing: -.06em; }
+.experience-metrics span { margin-top: 7px; color: #aeb3b0; font-size: 9px; }
+.experience-timeline { padding: 0 clamp(24px, 5vw, 76px); }
+.experience-timeline article { display: grid; grid-template-columns: .16fr .28fr .86fr 1.1fr; gap: 24px; align-items: center; min-height: 180px; border-bottom: 1px solid var(--line); }
+.experience-timeline article > span { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--ink); border-radius: 50%; font-size: 7px; font-weight: 900; }
+.experience-timeline small { color: var(--green); text-transform: uppercase; letter-spacing: .1em; font-size: 8px; font-weight: 900; }
+.experience-timeline h2 { margin: 0; font-size: clamp(24px, 3vw, 43px); letter-spacing: -.05em; }
+.experience-timeline p { max-width: 470px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.experience-domains { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8vw; padding: 120px clamp(24px, 5vw, 76px); background: #dfe9ca; }
+.experience-domains h2 { margin: 25px 0 0; font-size: clamp(40px, 4.8vw, 74px); line-height: .95; letter-spacing: -.055em; }
+.domain-list { border-top: 1px solid #8da171; }
+.domain-list span { display: block; padding: 21px 0; border-bottom: 1px solid #8da171; font: clamp(17px, 2vw, 26px)/1.3 "Iowan Old Style", Georgia, serif; }
+
+.contact-hero { min-height: 620px; padding: 120px clamp(24px, 5vw, 76px); background: #dedbd3; }
+.contact-hero > p:last-of-type { max-width: 620px; margin: 32px 0 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.contact-email { display: flex; justify-content: space-between; max-width: 1050px; margin-top: 70px; padding: 23px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font: clamp(22px, 3vw, 44px)/1.2 "Iowan Old Style", Georgia, serif; }
+.contact-email span { color: var(--green); }
+.contact-options { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); }
+.contact-options a { display: flex; flex-direction: column; min-height: 300px; padding: 30px; background: var(--paper); transition: background .2s ease; }
+.contact-options a:hover { background: var(--acid); }
+.contact-options span { color: var(--green); font-size: 8px; font-weight: 900; }
+.contact-options strong { margin-top: auto; font-size: 25px; letter-spacing: -.04em; }
+.contact-options small { margin-top: 10px; color: var(--muted); font-size: 9px; }
+
 .skills-section { padding-top: 30px; border-top: 1px solid var(--line); }
 .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .skill-cloud span { padding: 12px 16px; border: 1px solid var(--line); border-radius: 100px; font: 16px Georgia, serif; transition: background .2s ease, border .2s ease; }
@@ -303,6 +353,8 @@ footer h2 em { color: var(--acid); }
   .ott-art { min-height: 470px; }
   .about-section, .ask-section { gap: 5vw; }
   .about-photo, .about-photo img { min-height: 590px; }
+  .profile-principles { grid-template-columns: repeat(2,1fr); }
+  .contact-options { grid-template-columns: repeat(2,1fr); }
 }
 
 @media (max-width: 760px) {
@@ -339,6 +391,10 @@ footer h2 em { color: var(--acid); }
   .writing-section { grid-template-columns: 1fr; }
   .footer-bottom { grid-template-columns: 1fr; }
   .footer-bottom > a { justify-self: start; }
+  .profile-hero, .profile-story, .experience-domains { grid-template-columns: 1fr; }
+  .profile-photo { max-width: 470px; width: 100%; justify-self: center; }
+  .experience-timeline article { grid-template-columns: auto 1fr; gap: 16px; padding: 26px 0; }
+  .experience-timeline h2, .experience-timeline p { grid-column: 2; }
 }
 
 @media (max-width: 520px) {
@@ -370,6 +426,10 @@ footer h2 em { color: var(--acid); }
   .rag-messages { height: 360px; padding-left: 14px; padding-right: 14px; }
   .rag-suggestions { padding-left: 14px; padding-right: 14px; }
   .footer-bottom div { flex-wrap: wrap; }
+  .profile-hero, .profile-story, .experience-domains, .contact-hero { padding-top: 80px; padding-bottom: 80px; }
+  .profile-photo, .profile-photo img { min-height: 440px; }
+  .profile-principles, .contact-options { grid-template-columns: 1fr; }
+  .experience-metrics { grid-template-columns: 1fr 1fr; gap: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -498,5 +558,5 @@ footer h2 em { color: var(--acid); }
 }
 </style>
 </head>
-<body><main class="project-page"><nav class="project-nav" aria-label="Project navigation"><a class="brand" href="../../">YK<span>.</span></a><div class="nav-links"><a class="project-nav-back" href="../../#work">← Selected work</a><a class="nav-cta" href="mailto:yogeshkumar0333@gmail.com">Let&#x27;s talk</a></div></nav><header class="project-hero"><div><p class="project-kicker">OTT · Mobile + TV + web</p><h1>Streaming across every screen.</h1><p class="project-summary">Frontend architecture and delivery for regional entertainment and fitness video-on-demand products—including Chaupal and EvolvX.</p><div class="project-meta"><div><span>Products</span><strong>Chaupal + EvolvX</strong></div><div><span>Reach</span><strong>10M+ and 10K+ Google Play installs</strong></div><div><span>Platforms</span><strong>Mobile, TV and web</strong></div></div></div><div class="project-visual ott"><div class="tv-frame"><div class="tv-nav"><span>STREAM</span><i></i><i></i><i></i></div><div class="tv-copy"><small>FEATURED</small><strong>Stories and movement,<br/>across every screen.</strong><b>▶ Start watching</b></div><div class="tv-rail"><i></i><i></i><i></i><i></i></div></div><div class="phone-frame"><small>FITNESS</small><strong>MOVE.<br/>FEEL.<br/>THRIVE.</strong><span>Start session →</span></div></div></header><section class="project-body"><div class="project-lede-grid"><h2>The product<br/><em>challenge.</em></h2><p>Create content-rich experiences that remain discoverable, responsive and consistent across different screen sizes, input methods, subscription states and playback journeys.</p></div><div class="project-columns"><article><span>0<!-- -->1</span><h3>Modular architecture</h3><p>Built reusable React and TypeScript patterns for evolving content-led interfaces and product surfaces.</p></article><article><span>0<!-- -->2</span><h3>Viewer journeys</h3><p>Supported discovery, profiles, subscriptions and cross-device state around video-on-demand experiences.</p></article><article><span>0<!-- -->3</span><h3>Faster, reviewed delivery</h3><p>Used AI-assisted scaffolding, test drafting and UI/content QA to accelerate iteration while retaining engineering judgment.</p></article></div><div class="project-stack"><span>React</span><span>React Native</span><span>TypeScript</span><span>OTT</span><span>Video on demand</span><span>State management</span><span>REST APIs</span><span>AI-assisted delivery</span></div><div class="project-actions"><a href="https://play.google.com/store/apps/details?id=tv.chaupal.android" target="_blank" rel="noreferrer">Chaupal on Google Play<!-- --> ↗</a><a href="https://apps.apple.com/in/app/chaupal-movies-web-series/id1580581377" target="_blank" rel="noreferrer">Chaupal on App Store<!-- --> ↗</a><a href="https://play.google.com/store/apps/details?id=in.evolvx.android" target="_blank" rel="noreferrer">EvolvX on Google Play<!-- --> ↗</a><a href="https://apps.apple.com/in/app/evolvx-fitness/id6566190979" target="_blank" rel="noreferrer">EvolvX on App Store<!-- --> ↗</a></div></section><aside class="project-next"><a href="../../projects/thiink-energy/"><span>Next case study</span><strong>Thiink Energy</strong></a><a href="../../projects/thiink-energy/" aria-label="View Thiink Energy">↗</a></aside></main></body>
+<body><main class="project-page"><nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="../../" aria-label="Yogesh Kumar, home">YK<span>.</span></a><div class="nav-links"><a href="../../">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../projects/" aria-current="page">Projects</a><a href="https://github.com/yogesh0333" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="../../contact/">Let&#x27;s talk</a></div></nav><header class="project-hero"><div><p class="project-kicker">OTT · Mobile + TV + web</p><h1>Streaming across every screen.</h1><p class="project-summary">Frontend architecture and delivery for regional entertainment and fitness video-on-demand products—including Chaupal and EvolvX.</p><div class="project-meta"><div><span>Products</span><strong>Chaupal + EvolvX</strong></div><div><span>Reach</span><strong>10M+ and 10K+ Google Play installs</strong></div><div><span>Platforms</span><strong>Mobile, TV and web</strong></div></div></div><div class="project-visual ott"><div class="tv-frame"><div class="tv-nav"><span>STREAM</span><i></i><i></i><i></i></div><div class="tv-copy"><small>FEATURED</small><strong>Stories and movement,<br/>across every screen.</strong><b>▶ Start watching</b></div><div class="tv-rail"><i></i><i></i><i></i><i></i></div></div><div class="phone-frame"><small>FITNESS</small><strong>MOVE.<br/>FEEL.<br/>THRIVE.</strong><span>Start session →</span></div></div></header><section class="project-body"><div class="project-lede-grid"><h2>The product<br/><em>challenge.</em></h2><p>Create content-rich experiences that remain discoverable, responsive and consistent across different screen sizes, input methods, subscription states and playback journeys.</p></div><div class="project-columns"><article><span>0<!-- -->1</span><h3>Modular architecture</h3><p>Built reusable React and TypeScript patterns for evolving content-led interfaces and product surfaces.</p></article><article><span>0<!-- -->2</span><h3>Viewer journeys</h3><p>Supported discovery, profiles, subscriptions and cross-device state around video-on-demand experiences.</p></article><article><span>0<!-- -->3</span><h3>Faster, reviewed delivery</h3><p>Used AI-assisted scaffolding, test drafting and UI/content QA to accelerate iteration while retaining engineering judgment.</p></article></div><div class="project-stack"><span>React</span><span>React Native</span><span>TypeScript</span><span>OTT</span><span>Video on demand</span><span>State management</span><span>REST APIs</span><span>AI-assisted delivery</span></div><div class="project-actions"><a href="https://play.google.com/store/apps/details?id=tv.chaupal.android" target="_blank" rel="noreferrer">Chaupal on Google Play<!-- --> ↗</a><a href="https://apps.apple.com/in/app/chaupal-movies-web-series/id1580581377" target="_blank" rel="noreferrer">Chaupal on App Store<!-- --> ↗</a><a href="https://play.google.com/store/apps/details?id=in.evolvx.android" target="_blank" rel="noreferrer">EvolvX on Google Play<!-- --> ↗</a><a href="https://apps.apple.com/in/app/evolvx-fitness/id6566190979" target="_blank" rel="noreferrer">EvolvX on App Store<!-- --> ↗</a></div></section><aside class="project-next"><a href="../../projects/thiink-energy/"><span>Next case study</span><strong>Thiink Energy</strong></a><a href="../../projects/thiink-energy/" aria-label="View Thiink Energy">↗</a></aside></main></body>
 </html>
