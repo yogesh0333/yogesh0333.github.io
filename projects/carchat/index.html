@@ -183,6 +183,8 @@ h1 { max-width: 860px; margin: 0; font-family: "Helvetica Neue", "Segoe UI", Ari
 .more-projects { display: grid; grid-template-columns: .35fr 1.95fr; gap: 48px; padding-top: 26px; border-top: 1px solid #aaa69c; margin-top: 40px; }
 .more-projects span { color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-size: 8px; font-weight: 900; }
 .more-projects p { margin: 0; font: 23px/1.5 Georgia, serif; }
+.library-cta { display: flex; justify-content: space-between; align-items: center; gap: 25px; margin-top: 25px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 850; }
+.library-cta i { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--ink); border-radius: 50%; font-style: normal; }
 
 .lab-section { padding: 120px clamp(24px, 5vw, 76px); background: #171919; color: white; }
 .lab-section header { display: grid; grid-template-columns: .35fr 1.2fr .75fr; gap: 48px; align-items: end; }
@@ -429,12 +431,53 @@ footer h2 em { color: var(--acid); }
 .project-next strong { display: block; margin-top: 8px; font: 24px/1.2 "Iowan Old Style", Georgia, serif; }
 .project-next > a:last-child { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; }
 
+.catalog-page { min-height: 100vh; background: var(--paper); }
+.catalog-hero { display: grid; grid-template-columns: .36fr 1.1fr .72fr; gap: 5vw; align-items: end; min-height: 610px; padding: 100px clamp(24px, 5vw, 76px); border-bottom: 1px solid var(--line); }
+.catalog-hero h1 { font-size: clamp(55px, 7vw, 108px); }
+.catalog-hero > div > p { max-width: 540px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.catalog-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--line); }
+.catalog-metrics span { color: var(--muted); font-size: 8px; line-height: 1.45; }
+.catalog-metrics strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 25px; letter-spacing: -.05em; }
+.catalog-section { padding: 120px clamp(24px, 5vw, 76px); }
+.catalog-section.catalog-lab { background: #202323; color: white; }
+.catalog-heading { display: grid; grid-template-columns: .36fr 1.1fr .72fr; gap: 5vw; align-items: end; margin-bottom: 65px; }
+.catalog-heading h2 { margin: 0; font-size: clamp(44px, 5vw, 78px); line-height: .95; letter-spacing: -.06em; }
+.catalog-heading > p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.catalog-lab .catalog-heading > p:last-child { color: #aeb2b0; }
+.catalog-lab .catalog-heading h2 em { color: var(--acid); }
+.catalog-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.catalog-lab .catalog-grid { border-color: #3b3f3d; background: #3b3f3d; }
+.catalog-card { position: relative; display: block; min-height: 390px; padding: 30px; background: var(--white); transition: background .2s ease, transform .2s ease; }
+.catalog-card:hover { z-index: 2; background: #e8efda; transform: translateY(-3px); }
+.catalog-lab .catalog-card { background: #272b29; }
+.catalog-lab .catalog-card:hover { background: #303632; }
+.catalog-card-top { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.catalog-card-top > span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; color: var(--green); font-size: 7px; font-weight: 900; }
+.catalog-card-top small { color: var(--green); text-transform: uppercase; letter-spacing: .11em; font-size: 7px; font-weight: 900; }
+.catalog-lab .catalog-card-top > span, .catalog-lab .catalog-card-top small { color: var(--acid); }
+.catalog-card h3 { margin: 52px 0 15px; font-size: clamp(28px, 3vw, 45px); line-height: 1; letter-spacing: -.05em; }
+.catalog-card > p { max-width: 620px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.catalog-lab .catalog-card > p { color: #aeb2b0; }
+.catalog-contribution { margin-top: 27px; padding-top: 19px; border-top: 1px solid var(--line); }
+.catalog-lab .catalog-contribution { border-color: #404542; }
+.catalog-contribution > span { color: var(--green); text-transform: uppercase; letter-spacing: .1em; font-size: 7px; font-weight: 900; }
+.catalog-lab .catalog-contribution > span { color: var(--acid); }
+.catalog-contribution p { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.catalog-lab .catalog-contribution p { color: #9fa4a1; }
+.catalog-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; padding-right: 42px; }
+.catalog-stack span { padding: 7px 8px; border: 1px solid var(--line); border-radius: 100px; color: var(--muted); font-size: 7px; font-weight: 800; }
+.catalog-lab .catalog-stack span { border-color: #444a47; color: #b8bdb9; }
+.catalog-arrow { position: absolute; right: 28px; bottom: 28px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; }
+
 @media (max-width: 900px) {
   .project-hero { grid-template-columns: 1fr; }
   .project-visual { min-height: 480px; }
   .project-lede-grid { grid-template-columns: 1fr; gap: 30px; }
   .project-columns { grid-template-columns: 1fr; }
   .project-columns article { min-height: 0; }
+  .catalog-hero, .catalog-heading { grid-template-columns: 1fr; align-items: start; }
+  .catalog-hero { min-height: 0; }
+  .catalog-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .project-nav .nav-links a:not(.nav-cta) { display: none; }
@@ -448,6 +491,10 @@ footer h2 em { color: var(--acid); }
   .chat-shell { grid-template-columns: 55px 1fr; min-height: 358px; }
   .chat-main { padding: 16px; }
   .project-body { padding-top: 80px; padding-bottom: 80px; }
+  .catalog-hero { padding-top: 70px; padding-bottom: 70px; }
+  .catalog-metrics { grid-template-columns: 1fr 1fr; }
+  .catalog-section { padding-top: 80px; padding-bottom: 80px; }
+  .catalog-card { min-height: 360px; padding: 24px; }
 }
 </style>
 </head>
