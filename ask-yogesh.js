@@ -22,11 +22,13 @@
       return { title, content, score: query.reduce((sum, word) => sum + (haystack.has(word) ? 2 : 0), 0) };
     }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   };
+  const sourcePaths = ["/about/","/experience/","/projects/iol-edge/","/projects/#independent","/projects/ott-streaming/","/projects/thiink-energy/","/projects/","/projects/#independent","/projects/","/about/"];
+  const sourceHref = title => sourcePaths[knowledge.findIndex(item => item[0] === title)] || "/projects/";
   const localAnswer = (question) => {
     const context = retrieve(question);
     return {
       answer: context.length ? `Based on the portfolio: ${context.slice(0, 2).map((item) => item.content).join(" ")}` : "I don't have enough verified information in this portfolio to answer that. Try asking about Yogesh's experience, skills, apps, AI work or projects.",
-      sources: context.map((item) => ({ title: item.title })),
+      sources: context.map((item) => ({ title: item.title, href: sourceHref(item.title) })),
       mode: "retrieval",
     };
   };
@@ -64,7 +66,10 @@
       submit.disabled = true;
       let result;
       try {
-        const response = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
+        const configured = window.PORTFOLIO_ASSISTANT_ENDPOINT;
+        if (location.hostname === "yogesh0333.github.io" && !configured) throw new Error("Local knowledge mode");
+        const endpoint = configured || "/api/ask";
+        const response = await fetch(endpoint, { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
         if (!response.ok) throw new Error("Fallback");
         result = await response.json();
       } catch {
@@ -72,8 +77,10 @@
       }
       pending.remove();
       const evidence = result.sources?.length ? `Sources: ${result.sources.map((source) => source.title).join(" · ")}` : "No matching portfolio source";
-      addMessage("assistant", result.answer || "I couldn't find a grounded answer.", evidence);
-      mode.textContent = result.mode === "claude-rag" ? "Claude + grounded portfolio retrieval" : "Grounded portfolio retrieval · Claude-ready";
+      const row = addMessage("assistant", result.answer || "I couldn't find a grounded answer.", evidence);
+      for (const source of result.sources || []) { const link=document.createElement("a"); const href=source.href || sourceHref(source.title); if(!href.startsWith("/") || href.startsWith("//"))continue; link.href=href;link.textContent=source.title;link.className="rag-source";row.lastElementChild.append(link); }
+      app.querySelectorAll("[data-rag-question]").forEach((button,index)=>{const qs=["What did Yogesh build for iOL Edge?","What is Yogesh’s experience with testing?","Tell me about Thiink Energy"];button.dataset.ragQuestion=qs[index];button.textContent=["Explore Edge","Testing experience","Energy project"][index];});
+      mode.textContent = result.mode === "claude-rag" ? "Claude + grounded portfolio retrieval" : "Portfolio knowledge · Retrieved answers";
       submit.disabled = false;
       input.focus();
     };

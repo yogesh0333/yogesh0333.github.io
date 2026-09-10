@@ -556,7 +556,96 @@ footer h2 em { color: var(--acid); }
   .catalog-section { padding-top: 80px; padding-bottom: 80px; }
   .catalog-card { min-height: 360px; padding: 24px; }
 }
+
+/* Shared readable type and responsive navigation */
+@font-face{font-family:"DM Sans";src:url("../../fonts/dm-sans.ttf") format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../../fonts/dm-sans-bold.ttf") format("truetype");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Libre Caslon";src:url("../../fonts/libre-caslon-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+body,h1,h2,h3,.brand{font-family:"DM Sans",sans-serif}
+em,.portrait-note{font-family:"Libre Caslon",Georgia,serif}
+h1{letter-spacing:-.055em;line-height:1.02}
+p{line-height:1.65}
+.nav-links,.section-index,.eyebrow,.project-kicker,.project-meta span,.project-stack span,.catalog-stack span,.catalog-card-top,.catalog-contribution>span{font-size:12px}
+.case-list li,.case-outcomes p,.profile-principles p,.catalog-card p,.project-columns p{font-size:16px}
+.catalog-stack span,.store-links a,.lab-meta,.lab-grid article>small{font-size:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+.nav-links [aria-current=page]{text-decoration:underline;text-underline-offset:7px}
+.mobile-menu{display:none}
+.assistant-launcher{position:fixed;right:24px;bottom:22px;border-radius:30px;padding:15px 20px;background:var(--ink);color:var(--acid);font-size:14px;box-shadow:0 4px 22px #0002;z-index:60}
+.hero{min-height:700px;padding-top:50px;padding-bottom:50px}
+.hero h1{font-size:clamp(44px,5.5vw,82px)}
+.hero-proof span{font-size:13px}
+.home-selected,.home-pathways{padding:80px clamp(24px,5vw,76px)}
+.home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+.home-section-heading h2,.home-pathways h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.04em;line-height:1.1;margin:20px 0 0}
+.home-section-heading>a{text-decoration:underline;text-underline-offset:6px;white-space:nowrap}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.featured-project{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white);transition:transform .2s}
+.featured-project:hover{transform:translateY(-5px)}
+.featured-project>img{height:240px;width:100%;object-fit:cover;object-position:left top}
+.featured-project>div:last-child{padding:25px}
+.featured-project h3{font-size:27px;margin:17px 0 12px;letter-spacing:-.035em}
+.featured-project p{color:var(--muted);font-size:16px}
+.featured-project small,.featured-project span{font-size:12px}
+.project-wordmark{height:240px;background:#202622;color:var(--white);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.project-wordmark strong{font-size:42px;line-height:1.05;letter-spacing:-.04em}
+.project-wordmark em{color:var(--acid)}
+.energy-wordmark{background:#dfe9c9;color:var(--ink)}
+.energy-wordmark em{color:var(--green)}
+.home-pathways{display:grid;grid-template-columns:1fr 1fr;gap:60px;background:var(--paper-2)}
+.home-pathways a{display:block;padding:24px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:700}
+.home-pathways a span{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:10px}
+.catalog-tools{display:flex;flex-wrap:wrap;gap:12px;padding:24px clamp(24px,5vw,76px);border-block:1px solid var(--line);align-items:center}
+.catalog-tools label{font-weight:700}
+.catalog-tools input{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--white);font:inherit;min-width:240px}
+.catalog-tools button{padding:12px 18px;border:1px solid var(--line);border-radius:24px;background:var(--white);font:inherit;cursor:pointer}
+.catalog-tools button[aria-pressed=true]{background:var(--ink);color:var(--acid)}
+.catalog-status{padding:0 clamp(24px,5vw,76px)}
+[hidden]{display:none!important}
+.project-evidence{border-top:1px solid var(--line);padding-top:40px;margin-top:40px}
+.project-evidence h2{font-size:32px}
+.project-evidence p{font-size:17px;max-width:850px}
+.store-gallery{display:flex;gap:20px;justify-content:center;align-items:start;flex-wrap:wrap}
+.store-gallery figure{margin:0;flex:1;min-width:130px;max-width:230px}
+.store-gallery img{width:100%;height:340px;object-fit:contain;border-radius:14px}
+.store-gallery figcaption{font-size:12px;line-height:1.5;margin-top:12px}
+.evidence-caption{font-size:13px!important;color:var(--muted)}
+.project-breadcrumb{padding:24px clamp(24px,5vw,76px);font-size:14px}
+.project-breadcrumb a{text-decoration:underline}
+.project-visual.edge{display:grid;grid-template-columns:1fr;gap:15px;padding:15px;background:var(--paper-2);min-height:0;box-shadow:none}
+.project-visual.edge a{display:block}
+.project-visual.edge img,.project-visual.edge img:last-child{display:block;height:auto}
+.rag-message p{font-size:15px}
+.rag-message small,.rag-footnote,.rag-topbar small{font-size:12px}
+.rag-topbar strong,.rag-suggestions button,.rag-form input,.rag-form button{font-size:14px}
+.rag-source{display:inline-block;margin:8px 8px 0 0;text-decoration:underline;color:var(--acid);font-size:12px}
+.rag-form{outline:1px solid transparent}
+.rag-form:focus-within{outline-color:var(--acid)}
+.ask-section{min-height:75vh}
+@media(max-width:1050px){
+.nav-links{gap:16px}
+.nav-links>a:not(.nav-cta):nth-child(-n+3){display:block}
+.featured-grid{grid-template-columns:1fr}
+.featured-project{display:grid;grid-template-columns:1fr 1fr}
+.featured-project>img,.project-wordmark{height:100%;min-height:240px}
+}
+@media(max-width:760px){
+.nav-links{display:none}
+.mobile-menu{display:block}
+.mobile-menu summary{padding:12px;cursor:pointer;list-style:none;font-weight:700}
+.mobile-menu summary span{margin-left:10px}
+.mobile-menu>div{position:absolute;top:69px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);padding:12px 24px;box-shadow:0 14px 20px #0001}
+.mobile-menu a{display:block;padding:14px;font-size:17px}
+.mobile-menu a[aria-current=page]{background:var(--paper-2)}
+.hero{min-height:0}.hero h1{font-size:49px}
+.home-pathways{grid-template-columns:1fr;gap:25px}
+.home-section-heading{display:block}.home-section-heading>a{display:inline-block;margin-top:25px}
+.featured-project{display:block}
+.assistant-launcher{right:14px;bottom:14px;font-size:13px;padding:12px 16px}
+.store-gallery img{height:270px}
+.catalog-tools input{width:100%}
+}
 </style>
 </head>
-<body><main class="project-page"><nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="../../" aria-label="Yogesh Kumar, home">YK<span>.</span></a><div class="nav-links"><a href="../../">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../projects/" aria-current="page">Projects</a><a href="https://github.com/yogesh0333" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="../../contact/">Let&#x27;s talk</a></div></nav><header class="project-hero"><div><p class="project-kicker">AI-assisted travel · Web platform</p><h1>iOL Edge &amp; B2B</h1><p class="project-summary">A self-service hotel booking and administration experience for trade buyers working with live inventory, dense operational data and multi-tenant configuration.</p><div class="project-meta"><div><span>Surface</span><strong>B2B web + administration</strong></div><div><span>Focus</span><strong>Search, booking and tenant operations</strong></div><div><span>Role</span><strong>Senior frontend engineering</strong></div></div></div><div class="project-visual edge"><img src="../../assets/edge-dashboard-sanitized.png" alt="Sanitized iOL Edge operations dashboard"/><img src="../../assets/edge-search.png" alt="Hotel search and rate comparison"/><img src="../../assets/edge-admin.png" alt="Multi-tenant administration dashboard"/></div></header><section class="project-body"><div class="project-lede-grid"><h2>The product<br/><em>challenge.</em></h2><p>Turn hotel inventory, rates, booking states, guest details and tenant configuration into an interface that feels calm—even when the underlying travel workflow is anything but simple.</p></div><div class="project-columns"><article><span>0<!-- -->1</span><h3>Decision-friendly search</h3><p>Structured destination search, filters, room options and rate comparison around fast, confident booking decisions.</p></article><article><span>0<!-- -->2</span><h3>Operational clarity</h3><p>Built scan-friendly booking lifecycle, guest, notice, payment and reference surfaces for day-to-day travel operations.</p></article><article><span>0<!-- -->3</span><h3>AI in the workflow</h3><p>Integrated AI-facing configuration and assistant surfaces while using AI-assisted development for iteration, testing and content QA.</p></article></div><div class="project-stack"><span>React</span><span>TypeScript</span><span>Next.js</span><span>TanStack Query</span><span>REST APIs</span><span>Multi-tenant UI</span><span>AI surfaces</span></div><div class="project-actions"><a href="https://www.iol.world/products/iol-edge/hotel-booking-portal" target="_blank" rel="noreferrer">View iOL Edge<!-- --> ↗</a></div></section><aside class="project-next"><a href="../../projects/ott-streaming/"><span>Next case study</span><strong>OTT streaming experiences</strong></a><a href="../../projects/ott-streaming/" aria-label="View OTT streaming experiences">↗</a></aside></main></body>
+<body><main class="project-page"><nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="../../" aria-label="Yogesh Kumar, home">YK<span>.</span></a><div class="nav-links"><a href="../../">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../projects/" aria-current="page">Projects</a><a href="https://github.com/yogesh0333" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="../../contact/">Let&#x27;s talk</a></div><details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><div><a href="../../">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../projects/" aria-current="page">Projects</a><a href="../../ask/">Ask Yogesh</a><a href="../../writing/">Writing</a><a href="../../contact/">Contact</a></div></details><a class="assistant-launcher" href="../../ask/" aria-label="Ask Yogesh about his work">Ask Yogesh <span aria-hidden="true">↗</span></a></nav><div class="project-breadcrumb"><a href="../../projects/">Projects</a> / <!-- -->iOL Edge &amp; B2B</div><header class="project-hero"><div><p class="project-kicker">AI-assisted travel · Web platform</p><h1>iOL Edge &amp; B2B</h1><p class="project-summary">A self-service hotel booking and administration experience for trade buyers working with live inventory, dense operational data and multi-tenant configuration.</p><div class="project-meta"><div><span>Surface</span><strong>B2B web + administration</strong></div><div><span>Focus</span><strong>Search, booking and tenant operations</strong></div><div><span>Role</span><strong>Senior frontend engineering</strong></div></div></div><div class="project-visual edge"><a href="../../assets/edge-dashboard-sanitized.webp" target="_blank" rel="noreferrer"><img src="../../assets/edge-dashboard-sanitized.webp" loading="lazy" alt="Operations dashboard with demo data"/></a><a href="../../assets/edge-search.webp" target="_blank" rel="noreferrer"><img src="../../assets/edge-search.webp" loading="lazy" alt="Hotel search and rate comparison"/></a><a href="../../assets/edge-booking-sanitized.webp" target="_blank" rel="noreferrer"><img src="../../assets/edge-booking-sanitized.webp" loading="lazy" alt="Booking details with fictional guest and reference data"/></a><a href="../../assets/edge-admin.webp" target="_blank" rel="noreferrer"><img src="../../assets/edge-admin.webp" loading="lazy" alt="Tenant operations dashboard"/></a><p class="evidence-caption">Select a screenshot to view it at full size. Booking and account details are demo data.</p></div></header><section class="project-body"><div class="project-lede-grid"><h2>The product<br/><em>challenge.</em></h2><p>Turn hotel inventory, rates, booking states, guest details and tenant configuration into an interface that feels calm—even when the underlying travel workflow is anything but simple.</p></div><div class="project-columns"><article><span>0<!-- -->1</span><h3>Decision-friendly search</h3><p>Structured destination search, filters, room options and rate comparison around fast, confident booking decisions.</p></article><article><span>0<!-- -->2</span><h3>Operational clarity</h3><p>Built scan-friendly booking lifecycle, guest, notice, payment and reference surfaces for day-to-day travel operations.</p></article><article><span>0<!-- -->3</span><h3>AI in the workflow</h3><p>Integrated AI-facing configuration and assistant surfaces while using AI-assisted development for iteration, testing and content QA.</p></article></div><section class="project-evidence"><p class="section-index">Contribution &amp; evidence</p><h2>My scope</h2><p>Frontend implementation across B2B booking and administration.</p><h2>Engineering focus</h2><p>Search results expose room options, meal plans, cancellation terms and prices together. Booking detail separates guests, policies, payments and references, so dense operational information can be scanned in context.</p><h2>What shipped</h2><p>Delivered search, booking-detail and tenant-management interfaces. The screenshots below demonstrate the implemented surfaces with fictionalized account and booking data.</p><p class="evidence-caption">AI work spans assistant configuration and user-facing interfaces, alongside AI-assisted development and review.</p></section><div class="project-stack"><span>React</span><span>TypeScript</span><span>Next.js</span><span>TanStack Query</span><span>REST APIs</span><span>Multi-tenant UI</span><span>AI surfaces</span></div><div class="project-actions"><a href="https://www.iol.world/products/iol-edge/hotel-booking-portal" target="_blank" rel="noreferrer">View iOL Edge<!-- --> ↗</a></div></section><aside class="project-next"><a href="../../projects/ott-streaming/"><span>Next case study</span><strong>OTT streaming experiences</strong></a><a href="../../projects/ott-streaming/" aria-label="View OTT streaming experiences">↗</a></aside></main></body>
 </html>
